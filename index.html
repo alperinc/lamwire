@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monk — Not Alma Uygulaması</title>
+    <link rel="stylesheet" href="obs.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+    <link rel="apple-touch-icon" sizes="180x180" href="main/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="main/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="main/favicon-16x16.png">
+    <link rel="shortcut icon" href="main/favicon.ico">
+    <link rel="manifest" href="main/site.webmanifest">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+</head>
+<body>
+
+    <div id="app">
+
+        <!-- Mobile sidebar backdrop -->
+        <div class="sidebar-overlay" id="sidebar-overlay" onclick="App.toggleSidebar()"></div>
+
+        <!-- ═══ SIDEBAR ═══ -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-header">
+                <!-- Clickable logo (placeholder link) -->
+                <a href="#" class="app-brand" id="app-brand-link">
+                    <img src="main/logo_monk.png" class="app-logo-img" alt="Monk">
+                </a>
+
+                <div class="search-wrapper">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" class="search-input" id="search-input"
+                           placeholder="Notlarda ara..." spellcheck="false">
+                    <span class="search-shortcut">⌘K</span>
+                </div>
+
+                <div class="sidebar-actions">
+                    <button class="action-btn accent" id="btn-new-note">
+                        <i class="fa-solid fa-plus"></i> Not
+                    </button>
+                    <button class="action-btn" id="btn-new-folder">
+                        <i class="fa-solid fa-folder-plus"></i> Klasör
+                    </button>
+                </div>
+            </div>
+
+            <div class="sidebar-content">
+
+                <div class="sidebar-section">
+                    <div class="section-header" onclick="App.toggleSection(this)">
+                        <span class="section-title">Klasörler</span>
+                        <i class="fa-solid fa-chevron-down section-chevron"></i>
+                    </div>
+                    <div class="section-items" id="folder-list" style="max-height:500px;"></div>
+                </div>
+
+                <div style="height:1px;background:var(--border-primary);margin:4px 16px;"></div>
+
+                <div class="sidebar-section">
+                    <div class="section-header" onclick="App.toggleSection(this)">
+                        <span class="section-title">Notlar</span>
+                        <i class="fa-solid fa-chevron-down section-chevron"></i>
+                    </div>
+                    <div class="section-items" id="note-list" style="max-height:2000px;"></div>
+                </div>
+            </div>
+
+        </aside>
+
+        <!-- ═══ MAIN CONTENT ═══ -->
+        <main class="main-content">
+
+            <div class="toolbar">
+                <button class="toolbar-btn" id="btn-sidebar" title="Kenar Çubuğu (Ctrl+B)">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <button class="toolbar-btn" id="btn-new-note-toolbar" title="Yeni Not (Ctrl+N)">
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+                <button class="toolbar-btn" id="btn-daily-note" title="Günlük Not (Ctrl+D)">
+                    <i class="fa-solid fa-calendar-day"></i>
+                </button>
+
+                <div class="toolbar-divider"></div>
+
+                <div class="toolbar-group">
+                    <button class="toolbar-btn" id="btn-edit" title="Düzenleme">
+                        <i class="fa-solid fa-pencil"></i>
+                    </button>
+                    <button class="toolbar-btn" id="btn-preview" title="Önizleme">
+                        <i class="fa-solid fa-eye"></i>
+                    </button>
+                    <button class="toolbar-btn" id="btn-split" title="Bölünmüş">
+                        <i class="fa-solid fa-table-columns"></i>
+                    </button>
+                    <button class="toolbar-btn active" id="btn-graph" title="Graph (Ctrl+G)">
+                        <i class="fa-solid fa-diagram-project"></i>
+                    </button>
+                </div>
+
+                <div class="toolbar-divider"></div>
+
+                <span class="toolbar-title" id="toolbar-title">Monk</span>
+
+                <div class="toolbar-divider"></div>
+
+                <button class="toolbar-btn" id="btn-theme" title="Tema Değiştir (Ctrl+Shift+L)">
+                    <i class="fa-solid fa-sun"></i>
+                </button>
+                <div class="toolbar-divider"></div>
+                <button class="toolbar-btn" id="btn-pin" title="Sabitle">
+                    <i class="fa-solid fa-thumbtack"></i>
+                </button>
+                <button class="toolbar-btn" id="btn-export" title="Dışa Aktar">
+                    <i class="fa-solid fa-download"></i>
+                </button>
+                <button class="toolbar-btn" id="btn-delete" title="Sil">
+                    <i class="fa-solid fa-trash"></i>
+                </button>
+            </div>
+
+            <!-- Editor Area (contains all view panes) -->
+            <div class="editor-area" id="editor-area">
+
+                <!-- Empty State -->
+                <div class="empty-state" id="empty-state">
+                    <div class="empty-state-icon"><img src="main/logo_monk.png" class="empty-state-logo" alt="Monk"></div>
+                    <div class="empty-state-desc">
+                        Bir not seçin veya yeni bir not oluşturun. Markdown ile yazın,
+                        klasörlerle düzenleyin, notlarınız arasında bağlantılar kurun.
+                    </div>
+                    <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
+                        <span class="empty-state-kbd">Ctrl+N → Yeni Not</span>
+                        <span class="empty-state-kbd">Ctrl+D → Günlük Not</span>
+                        <span class="empty-state-kbd">Ctrl+K → Komut Paleti</span>
+                        <span class="empty-state-kbd">Ctrl+G → Graph</span>
+                    </div>
+                </div>
+
+                <!-- Editor Pane -->
+                <div class="editor-pane" id="editor-pane" style="display:none;">
+                    <div class="editor-container">
+                        <input type="text" class="editor-title-input" id="editor-title"
+                               placeholder="Not Başlığı..." spellcheck="false">
+
+                        <div class="editor-meta">
+                            <div class="meta-item">
+                                <i class="fa-solid fa-folder"></i>
+                                <select class="meta-folder-select" id="meta-folder-select"></select>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fa-solid fa-clock"></i>
+                                <span id="meta-date">—</span>
+                            </div>
+                            <div class="tag-container" id="tag-container"></div>
+                        </div>
+
+                        <textarea class="editor-textarea" id="editor-textarea"
+                                  placeholder="Yazmaya başlayın... Markdown desteklenir."
+                                  spellcheck="false"></textarea>
+                    </div>
+
+                    <!-- Backlinks Panel -->
+                    <div class="backlinks-panel" id="backlinks-panel" style="display:none;">
+                        <div class="backlinks-header" onclick="App.toggleBacklinks(this)">
+                            <i class="fa-solid fa-arrow-turn-up backlinks-icon"></i>
+                            <span class="backlinks-title">Geri Bağlantılar</span>
+                            <span class="backlinks-count" id="backlinks-count">0</span>
+                            <i class="fa-solid fa-chevron-down backlinks-chevron"></i>
+                        </div>
+                        <div class="backlinks-list" id="backlinks-list"></div>
+                    </div>
+
+                    <!-- Local Graph Panel -->
+                    <div class="local-graph-panel" id="local-graph-panel" style="display:none;">
+                        <div class="local-graph-header" onclick="App.toggleLocalGraph(this)">
+                            <i class="fa-solid fa-circle-nodes local-graph-icon"></i>
+                            <span class="local-graph-title">Yerel Grafik</span>
+                            <i class="fa-solid fa-chevron-down local-graph-chevron"></i>
+                        </div>
+                        <div class="local-graph-body" id="local-graph-body"></div>
+                    </div>
+                </div>
+
+                <!-- Preview Pane -->
+                <div class="preview-pane" id="preview-pane">
+                    <div class="preview-content" id="preview-content"></div>
+                </div>
+
+                <!-- Graph Pane (inline) -->
+                <div class="graph-pane" id="graph-pane">
+                    <div class="graph-sub-header">
+                        <div class="graph-stats" id="graph-stats-bar"></div>
+                        <div class="graph-search-wrapper">
+                            <i class="fa-solid fa-magnifying-glass graph-search-icon"></i>
+                            <input type="text" class="graph-search-input" id="graph-search-input"
+                                   placeholder="Düğümleri filtrele..." spellcheck="false">
+                        </div>
+                        <div class="graph-zoom-controls">
+                            <button class="graph-ctrl-btn" onclick="Graph.zoomIn()" title="Yakınlaştır">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                            <button class="graph-ctrl-btn" onclick="Graph.zoomOut()" title="Uzaklaştır">
+                                <i class="fa-solid fa-minus"></i>
+                            </button>
+                            <button class="graph-ctrl-btn" onclick="Graph.zoomReset()" title="Ortala">
+                                <i class="fa-solid fa-arrows-to-circle"></i>
+                            </button>
+                            <button class="graph-ctrl-btn" onclick="Graph.refresh()" title="Yenile">
+                                <i class="fa-solid fa-arrows-rotate"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="graph-canvas-wrapper">
+                        <div class="graph-canvas" id="graph-canvas"></div>
+                        <div class="graph-info-panel" id="graph-info-panel"></div>
+                        <div class="graph-legend">
+                            <div class="graph-legend-item">
+                                <span class="graph-legend-dot" style="background:#e67e22;"></span>
+                                <span>Klasör</span>
+                            </div>
+                            <div class="graph-legend-item">
+                                <span class="graph-legend-dot" style="background:#f5f0e8;"></span>
+                                <span>Not</span>
+                            </div>
+                            <div class="graph-legend-item">
+                                <span class="graph-legend-dot" style="background:#53FC18;"></span>
+                                <span>Etiket</span>
+                            </div>
+                            <div class="graph-legend-sep">│</div>
+                            <div class="graph-legend-item" style="opacity:0.5;font-style:italic;">
+                                <span style="font-size:10px;">Tıkla · Çift tıkla: aç · Sürükle: taşı</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="status-bar">
+                <div class="status-item">
+                    <span class="status-dot"></span>
+                    <span>Hazır</span>
+                </div>
+                <div class="status-item" id="status-save" style="color:var(--color-green);">✓ Kaydedildi</div>
+                <div class="status-divider"></div>
+                <div class="status-item"><span id="stat-notes">0</span> not</div>
+                <div class="status-item"><span id="stat-folders">0</span> klasör</div>
+                <div class="status-item"><span id="stat-tags">0</span> etiket</div>
+                <div class="status-spacer"></div>
+                <div class="status-item" id="status-words">0 kelime</div>
+                <div class="status-item" id="status-chars">0 karakter</div>
+                <div class="status-item">Markdown</div>
+                <div class="status-item">UTF-8</div>
+            </div>
+        </main>
+    </div>
+
+    <div id="graph-tooltip" class="graph-tooltip"></div>
+
+    <!-- ═══ MODAL (generic) ═══ -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal" id="modal">
+            <div class="modal-header">
+                <div class="modal-title" id="modal-title"></div>
+                <button class="modal-close" onclick="Modal.close()">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+            <div class="modal-footer" id="modal-footer"></div>
+        </div>
+    </div>
+
+    <!-- ═══ COMMAND PALETTE ═══ -->
+    <div class="command-palette-overlay" id="command-palette-overlay">
+        <div class="command-palette">
+            <input type="text" class="command-input" id="command-input"
+                   placeholder="Not ara veya komut çalıştır..." spellcheck="false">
+            <div class="command-results" id="command-results"></div>
+        </div>
+    </div>
+
+    <!-- ═══ CONTEXT MENU ═══ -->
+    <div class="context-menu" id="context-menu"></div>
+
+    <!-- ═══ TOASTS ═══ -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/markdown/markdown.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/continuelist.min.js"></script>
+    <script src="obs.js"></script>
+    <script src="graph.js"></script>
+
+</body>
+</html>

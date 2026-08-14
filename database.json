@@ -1,0 +1,66 @@
+{
+  "notes": [
+    {
+      "id": "note_001",
+      "title": "Lambda'ya Hoş Geldiniz",
+      "content": "# Lambda'ya Hoş Geldiniz\n\nBu, **Lambda** not alma uygulamanızdır. Notlarınızı markdown formatında yazabilir, düzenleyebilir ve organize edebilirsiniz.\n\n## Özellikler\n\n- **Markdown Desteği** — Zengin metin formatlaması\n- **Klasör Yapısı** — Notlarınızı organize edin\n- **Etiketler** — Ayrı tag.json ile yönetilen etiket sistemi\n- **Bağlantılar** — Notlar arası `[[bağlantı]]` oluşturun\n- **Graph Görünümü** — Notlar arası bağlantıları görselleştirin\n- **Arama** — Tüm notlarınızda anında arama yapın\n\n## Hızlı Başlangıç\n\n1. Sol panelden yeni not veya klasör oluşturun\n2. Markdown ile yazın\n3. Etiket eklemek için `+ etiket` düğmesini kullanın\n4. Notlar arası bağlantı için `[[Not Adı]]` kullanın\n5. Graph görünümünde bağlantıları keşfedin\n\n> Veriler database.json ve tag.json dosyalarından yüklenir.",
+      "folder": "Başlangıç",
+      "tags": ["başlangıç", "yardım", "lambda"],
+      "createdAt": "2026-04-15T10:00:00Z",
+      "updatedAt": "2026-04-15T10:00:00Z",
+      "pinned": true
+    },
+    {
+      "id": "note_002",
+      "title": "Markdown Rehberi",
+      "content": "# Markdown Rehberi\n\nMarkdown, düz metin formatında yazı yazmak için kullanılan bir biçimlendirme dilidir.\n\n## Başlıklar\n\n`# Başlık 1` — En büyük başlık\n`## Başlık 2` — Orta başlık\n`### Başlık 3` — Küçük başlık\n\n## Metin Biçimlendirme\n\n- **Kalın** → `**kalın**`\n- *İtalik* → `*italik*`\n- ~~Üstü Çizili~~ → `~~üstü çizili~~`\n- `Kod` → `` `kod` ``\n\n## Listeler\n\n### Sırasız Liste\n- Madde 1\n- Madde 2\n  - Alt madde\n\n### Sıralı Liste\n1. Birinci\n2. İkinci\n3. Üçüncü\n\n## Alıntılar\n\n> Bu bir alıntı bloğudur.\n> Birden fazla satır olabilir.\n\n## Kod Blokları\n\n```javascript\nfunction merhaba() {\n  console.log('Merhaba Dünya!');\n}\n```\n\n## Görev Listesi\n\n- [x] Tamamlandı\n- [ ] Yapılacak\n- [ ] Beklemede\n\n## Bağlantılar\n\nNot bağlantısı: [[Lambda'ya Hoş Geldiniz]]\nWeb bağlantısı: [Google](https://google.com)",
+      "folder": "Başlangıç",
+      "tags": ["markdown", "rehber", "başlangıç"],
+      "createdAt": "2026-04-15T10:05:00Z",
+      "updatedAt": "2026-04-15T10:05:00Z",
+      "pinned": false
+    },
+    {
+      "id": "note_003",
+      "title": "Proje Fikirleri",
+      "content": "# Proje Fikirleri\n\n## Web Projeleri\n\n- **Kişisel Blog** — Markdown tabanlı statik site\n- **Not Alma Uygulaması** — Lambda benzeri web app\n- **Görev Yöneticisi** — Kanban board sistemi\n\n## Mobil Projeler\n\n- Alışveriş listesi uygulaması\n- Günlük takip uygulaması\n- Pomodoro zamanlayıcı\n\n## Öğrenilecekler\n\n- [ ] TypeScript derinlemesine\n- [ ] Rust temelleri\n- [ ] Docker & Kubernetes\n- [x] Git ileri seviye\n- [x] CSS Grid & Flexbox\n\n## Notlar\n\nBu fikirleri öncelik sırasına göre düzenle.\nİlgili kaynaklar: [[Markdown Rehberi]]",
+      "folder": "Projeler",
+      "tags": ["proje", "fikir", "geliştirme"],
+      "createdAt": "2026-04-15T11:00:00Z",
+      "updatedAt": "2026-04-16T09:30:00Z",
+      "pinned": false
+    },
+    {
+      "id": "note_004",
+      "title": "Günlük Notlar",
+      "content": "# Günlük Notlar\n\n## 16 Nisan 2026\n\n### Bugün Yapılacaklar\n- [x] Lambda uygulamasını kur\n- [ ] Veritabanı yapısını tasarla\n- [ ] API entegrasyonunu araştır\n- [ ] Dokümantasyonu güncelle\n\n### Fikirler\n- Graph view özelliği eklenebilir\n- Tema değiştirme seçeneği\n- Dışa aktarma (PDF, HTML)\n\n### Bugün Öğrendiklerim\n- JSON ile veri yönetimi\n- CSS custom properties ile tema sistemi\n- Markdown parser optimizasyonu\n\n> \"Basitlik, en üst düzey gelişmişliktir.\" — Leonardo da Vinci",
+      "folder": "Günlük",
+      "tags": ["günlük", "yapılacaklar", "notlar"],
+      "createdAt": "2026-04-16T08:00:00Z",
+      "updatedAt": "2026-04-16T08:00:00Z",
+      "pinned": false
+    },
+    {
+      "id": "note_005",
+      "title": "JavaScript Notları",
+      "content": "# JavaScript Notları\n\n## Değişkenler\n\n```javascript\nconst sabit = 'değişmez';\nlet degisken = 'değişebilir';\n```\n\n## Arrow Functions\n\n```javascript\nconst topla = (a, b) => a + b;\nconst kare = x => x * x;\n```\n\n## Destructuring\n\n```javascript\nconst { ad, yas } = kullanici;\nconst [ilk, ...geri] = dizi;\n```\n\n## Async/Await\n\n```javascript\nasync function veriCek() {\n  try {\n    const res = await fetch('/api/data');\n    const data = await res.json();\n    return data;\n  } catch (err) {\n    console.error('Hata:', err);\n  }\n}\n```\n\n## Faydalı Metodlar\n\n- `Array.map()` — Dönüştürme\n- `Array.filter()` — Filtreleme\n- `Array.reduce()` — İndirgeme\n- `Array.find()` — Arama\n- `Array.some()` — En az bir kontrol\n\nDaha fazla: [[Proje Fikirleri]]",
+      "folder": "Kodlama",
+      "tags": ["javascript", "kodlama", "programlama"],
+      "createdAt": "2026-04-15T14:00:00Z",
+      "updatedAt": "2026-04-15T14:00:00Z",
+      "pinned": false
+    }
+  ],
+  "folders": [
+    { "name": "Başlangıç", "color": "#e67e22" },
+    { "name": "Projeler", "color": "#e67e22" },
+    { "name": "Günlük", "color": "#e67e22" },
+    { "name": "Kodlama", "color": "#e67e22" }
+  ],
+  "settings": {
+    "theme": "lambda",
+    "fontSize": 16,
+    "lineHeight": 1.75,
+    "autoSave": true
+  }
+}

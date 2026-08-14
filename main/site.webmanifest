@@ -1,0 +1,11 @@
+{
+  "name": "Monk",
+  "short_name": "Monk",
+  "icons": [
+    { "src": "main/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "main/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "theme_color": "#08090A",
+  "background_color": "#08090A",
+  "display": "standalone"
+}
