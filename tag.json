@@ -1,18 +1,18 @@
 {
   "tags": [
-    { "name": "başlangıç", "color": "#e67e22" },
-    { "name": "yardım", "color": "#e67e22" },
-    { "name": "lambda", "color": "#e67e22" },
+    { "name": "getting-started", "color": "#e67e22" },
+    { "name": "help", "color": "#e67e22" },
+    { "name": "lamwire", "color": "#e67e22" },
     { "name": "markdown", "color": "#e67e22" },
-    { "name": "rehber", "color": "#e67e22" },
-    { "name": "proje", "color": "#e67e22" },
-    { "name": "fikir", "color": "#e67e22" },
-    { "name": "geliştirme", "color": "#e67e22" },
-    { "name": "günlük", "color": "#e67e22" },
-    { "name": "yapılacaklar", "color": "#e67e22" },
-    { "name": "notlar", "color": "#e67e22" },
+    { "name": "guide", "color": "#e67e22" },
+    { "name": "project", "color": "#e67e22" },
+    { "name": "ideas", "color": "#e67e22" },
+    { "name": "development", "color": "#e67e22" },
+    { "name": "daily", "color": "#e67e22" },
+    { "name": "todo", "color": "#e67e22" },
+    { "name": "notes", "color": "#e67e22" },
     { "name": "javascript", "color": "#e67e22" },
-    { "name": "kodlama", "color": "#e67e22" },
-    { "name": "programlama", "color": "#e67e22" }
+    { "name": "coding", "color": "#e67e22" },
+    { "name": "programming", "color": "#e67e22" }
   ]
 }

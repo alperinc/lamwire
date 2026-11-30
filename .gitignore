@@ -1,0 +1,14 @@
+# Local editor / tool settings
+.claude/
+
+# Design drafts and personal working notes (not part of the app)
+design/
+
+# Old Monk-era files (unused by the app)
+main/
+pattern-preview.html
+
+# OS / misc
+.DS_Store
+Thumbs.db
+node_modules/

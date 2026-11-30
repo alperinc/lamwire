@@ -2,63 +2,63 @@
   "notes": [
     {
       "id": "note_001",
-      "title": "Lambda'ya Hoş Geldiniz",
-      "content": "# Lambda'ya Hoş Geldiniz\n\nBu, **Lambda** not alma uygulamanızdır. Notlarınızı markdown formatında yazabilir, düzenleyebilir ve organize edebilirsiniz.\n\n## Özellikler\n\n- **Markdown Desteği** — Zengin metin formatlaması\n- **Klasör Yapısı** — Notlarınızı organize edin\n- **Etiketler** — Ayrı tag.json ile yönetilen etiket sistemi\n- **Bağlantılar** — Notlar arası `[[bağlantı]]` oluşturun\n- **Graph Görünümü** — Notlar arası bağlantıları görselleştirin\n- **Arama** — Tüm notlarınızda anında arama yapın\n\n## Hızlı Başlangıç\n\n1. Sol panelden yeni not veya klasör oluşturun\n2. Markdown ile yazın\n3. Etiket eklemek için `+ etiket` düğmesini kullanın\n4. Notlar arası bağlantı için `[[Not Adı]]` kullanın\n5. Graph görünümünde bağlantıları keşfedin\n\n> Veriler database.json ve tag.json dosyalarından yüklenir.",
-      "folder": "Başlangıç",
-      "tags": ["başlangıç", "yardım", "lambda"],
+      "title": "Welcome to Lamwire",
+      "content": "# Welcome to Lamwire\n\nThis is **Lamwire**, a free, open-source note-taking app that runs in your browser. Write in Markdown, link your notes together and watch your ideas grow into a graph.\n\n## Features\n\n- **Markdown with live preview**: formatting marks hide except on the line you are editing\n- **Folders**: keep your notes organized\n- **Tags**: add them with the `+ tag` button or type a hashtag inline\n- **Wiki links**: connect notes with `[[links]]`\n- **Backlinks**: see which notes point to the current one\n- **Graph view**: explore how everything connects\n- **Search & command palette**: find anything instantly with Ctrl+K\n\n## Quick start\n\n1. Create a note or folder from the left sidebar\n2. Write in Markdown, see [[Markdown Guide]]\n3. Link notes with `[[Note Name]]`; a link to a note that does not exist yet creates it on click\n4. Open the graph view (Ctrl+G) to discover connections\n5. Open today's note with Ctrl+D, see [[Daily Notes]]\n\n> Your notes are stored locally in your browser. Use **Export** in the command palette to back them up.",
+      "folder": "Getting Started",
+      "tags": ["getting-started", "help", "lamwire"],
       "createdAt": "2026-04-15T10:00:00Z",
       "updatedAt": "2026-04-15T10:00:00Z",
       "pinned": true
     },
     {
       "id": "note_002",
-      "title": "Markdown Rehberi",
-      "content": "# Markdown Rehberi\n\nMarkdown, düz metin formatında yazı yazmak için kullanılan bir biçimlendirme dilidir.\n\n## Başlıklar\n\n`# Başlık 1` — En büyük başlık\n`## Başlık 2` — Orta başlık\n`### Başlık 3` — Küçük başlık\n\n## Metin Biçimlendirme\n\n- **Kalın** → `**kalın**`\n- *İtalik* → `*italik*`\n- ~~Üstü Çizili~~ → `~~üstü çizili~~`\n- `Kod` → `` `kod` ``\n\n## Listeler\n\n### Sırasız Liste\n- Madde 1\n- Madde 2\n  - Alt madde\n\n### Sıralı Liste\n1. Birinci\n2. İkinci\n3. Üçüncü\n\n## Alıntılar\n\n> Bu bir alıntı bloğudur.\n> Birden fazla satır olabilir.\n\n## Kod Blokları\n\n```javascript\nfunction merhaba() {\n  console.log('Merhaba Dünya!');\n}\n```\n\n## Görev Listesi\n\n- [x] Tamamlandı\n- [ ] Yapılacak\n- [ ] Beklemede\n\n## Bağlantılar\n\nNot bağlantısı: [[Lambda'ya Hoş Geldiniz]]\nWeb bağlantısı: [Google](https://google.com)",
-      "folder": "Başlangıç",
-      "tags": ["markdown", "rehber", "başlangıç"],
+      "title": "Markdown Guide",
+      "content": "# Markdown Guide\n\nMarkdown is a lightweight markup language for formatting plain text.\n\n## Headings\n\n`# Heading 1`: the largest heading\n`## Heading 2`: a medium heading\n`### Heading 3`: a small heading\n\n## Text formatting\n\n- **Bold** → `**bold**`\n- *Italic* → `*italic*`\n- ~~Strikethrough~~ → `~~strikethrough~~`\n- `Code` → `` `code` ``\n\n## Lists\n\n### Unordered list\n- Item 1\n- Item 2\n  - Sub item\n\n### Ordered list\n1. First\n2. Second\n3. Third\n\n## Quotes\n\n> This is a blockquote.\n> It can span multiple lines.\n\n## Code blocks\n\n```javascript\nfunction hello() {\n  console.log('Hello, world!');\n}\n```\n\n## Task list\n\n- [x] Done\n- [ ] To do\n- [ ] Waiting\n\n## Links\n\nNote link: [[Welcome to Lamwire]]\nWeb link: [Markdown Guide](https://www.markdownguide.org)",
+      "folder": "Getting Started",
+      "tags": ["markdown", "guide", "getting-started"],
       "createdAt": "2026-04-15T10:05:00Z",
       "updatedAt": "2026-04-15T10:05:00Z",
       "pinned": false
     },
     {
       "id": "note_003",
-      "title": "Proje Fikirleri",
-      "content": "# Proje Fikirleri\n\n## Web Projeleri\n\n- **Kişisel Blog** — Markdown tabanlı statik site\n- **Not Alma Uygulaması** — Lambda benzeri web app\n- **Görev Yöneticisi** — Kanban board sistemi\n\n## Mobil Projeler\n\n- Alışveriş listesi uygulaması\n- Günlük takip uygulaması\n- Pomodoro zamanlayıcı\n\n## Öğrenilecekler\n\n- [ ] TypeScript derinlemesine\n- [ ] Rust temelleri\n- [ ] Docker & Kubernetes\n- [x] Git ileri seviye\n- [x] CSS Grid & Flexbox\n\n## Notlar\n\nBu fikirleri öncelik sırasına göre düzenle.\nİlgili kaynaklar: [[Markdown Rehberi]]",
-      "folder": "Projeler",
-      "tags": ["proje", "fikir", "geliştirme"],
+      "title": "Project Ideas",
+      "content": "# Project Ideas\n\n## Web projects\n\n- **Personal blog**: a Markdown-based static site\n- **Note-taking app**: something like Lamwire\n- **Task manager**: a Kanban board\n\n## Mobile projects\n\n- Shopping list app\n- Habit tracker\n- Pomodoro timer\n\n## Things to learn\n\n- [ ] TypeScript in depth\n- [ ] Rust basics\n- [ ] Docker & Kubernetes\n- [x] Advanced Git\n- [x] CSS Grid & Flexbox\n\n## Notes\n\nSort these ideas by priority. #planning\nRelated: [[Markdown Guide]], [[JavaScript Notes]]",
+      "folder": "Projects",
+      "tags": ["project", "ideas", "development"],
       "createdAt": "2026-04-15T11:00:00Z",
       "updatedAt": "2026-04-16T09:30:00Z",
       "pinned": false
     },
     {
       "id": "note_004",
-      "title": "Günlük Notlar",
-      "content": "# Günlük Notlar\n\n## 16 Nisan 2026\n\n### Bugün Yapılacaklar\n- [x] Lambda uygulamasını kur\n- [ ] Veritabanı yapısını tasarla\n- [ ] API entegrasyonunu araştır\n- [ ] Dokümantasyonu güncelle\n\n### Fikirler\n- Graph view özelliği eklenebilir\n- Tema değiştirme seçeneği\n- Dışa aktarma (PDF, HTML)\n\n### Bugün Öğrendiklerim\n- JSON ile veri yönetimi\n- CSS custom properties ile tema sistemi\n- Markdown parser optimizasyonu\n\n> \"Basitlik, en üst düzey gelişmişliktir.\" — Leonardo da Vinci",
-      "folder": "Günlük",
-      "tags": ["günlük", "yapılacaklar", "notlar"],
+      "title": "Daily Notes",
+      "content": "# Daily Notes\n\n## April 16, 2026\n\n### To-do today\n- [x] Set up Lamwire\n- [ ] Design the data structure\n- [ ] Research the API integration\n- [ ] Update the docs\n\n### Ideas\n- A graph view for connections\n- A theme switcher\n- Export to PDF and HTML\n\n### Things I learned\n- Managing data with JSON\n- Theming with CSS custom properties\n- Optimizing a Markdown parser\n\nNext up: [[Project Ideas]]\n\n> \"Simplicity is the ultimate sophistication.\": Leonardo da Vinci",
+      "folder": "Daily",
+      "tags": ["daily", "todo", "notes"],
       "createdAt": "2026-04-16T08:00:00Z",
       "updatedAt": "2026-04-16T08:00:00Z",
       "pinned": false
     },
     {
       "id": "note_005",
-      "title": "JavaScript Notları",
-      "content": "# JavaScript Notları\n\n## Değişkenler\n\n```javascript\nconst sabit = 'değişmez';\nlet degisken = 'değişebilir';\n```\n\n## Arrow Functions\n\n```javascript\nconst topla = (a, b) => a + b;\nconst kare = x => x * x;\n```\n\n## Destructuring\n\n```javascript\nconst { ad, yas } = kullanici;\nconst [ilk, ...geri] = dizi;\n```\n\n## Async/Await\n\n```javascript\nasync function veriCek() {\n  try {\n    const res = await fetch('/api/data');\n    const data = await res.json();\n    return data;\n  } catch (err) {\n    console.error('Hata:', err);\n  }\n}\n```\n\n## Faydalı Metodlar\n\n- `Array.map()` — Dönüştürme\n- `Array.filter()` — Filtreleme\n- `Array.reduce()` — İndirgeme\n- `Array.find()` — Arama\n- `Array.some()` — En az bir kontrol\n\nDaha fazla: [[Proje Fikirleri]]",
-      "folder": "Kodlama",
-      "tags": ["javascript", "kodlama", "programlama"],
+      "title": "JavaScript Notes",
+      "content": "# JavaScript Notes\n\n## Variables\n\n```javascript\nconst fixed = 'cannot change';\nlet value = 'can change';\n```\n\n## Arrow functions\n\n```javascript\nconst add = (a, b) => a + b;\nconst square = x => x * x;\n```\n\n## Destructuring\n\n```javascript\nconst { name, age } = user;\nconst [first, ...rest] = list;\n```\n\n## Async/Await\n\n```javascript\nasync function fetchData() {\n  try {\n    const res = await fetch('/api/data');\n    return await res.json();\n  } catch (err) {\n    console.error('Error:', err);\n  }\n}\n```\n\n## Useful array methods\n\n- `Array.map()`: transform\n- `Array.filter()`: filter\n- `Array.reduce()`: reduce\n- `Array.find()`: find\n- `Array.some()`: check at least one\n\nMore: [[Project Ideas]]",
+      "folder": "Coding",
+      "tags": ["javascript", "coding", "programming"],
       "createdAt": "2026-04-15T14:00:00Z",
       "updatedAt": "2026-04-15T14:00:00Z",
       "pinned": false
     }
   ],
   "folders": [
-    { "name": "Başlangıç", "color": "#e67e22" },
-    { "name": "Projeler", "color": "#e67e22" },
-    { "name": "Günlük", "color": "#e67e22" },
-    { "name": "Kodlama", "color": "#e67e22" }
+    { "name": "Getting Started", "color": "#e67e22" },
+    { "name": "Projects", "color": "#e67e22" },
+    { "name": "Daily", "color": "#e67e22" },
+    { "name": "Coding", "color": "#e67e22" }
   ],
   "settings": {
-    "theme": "lambda",
+    "theme": "lamwire",
     "fontSize": 16,
     "lineHeight": 1.75,
     "autoSave": true
