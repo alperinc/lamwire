@@ -1,6 +1,8 @@
 <p align="center">
-  <img src="asset/lamwire_full_trim.png" alt="Lamwire" height="72">
+  <img src="asset/lamwire_icon_trim.png" alt="" height="64">
 </p>
+
+<h1 align="center">Lamwire</h1>
 
 <p align="center">
   <b>A free, open-source, Obsidian-style note-taking app that runs in your browser.</b><br>
