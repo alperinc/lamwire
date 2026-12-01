@@ -12,3 +12,18 @@ pattern-preview.html
 .DS_Store
 Thumbs.db
 node_modules/
+
+# Built site and local server secrets
+dist/
+connectionStrings.config
+secrets.config
+App_Data/
+dist-upload.zip
+
+# Desktop build outputs
+desktop/app/
+desktop/.vendor-cache/
+desktop/node_modules/
+desktop/src-tauri/target/
+desktop/src-tauri/gen/
+dist-desktop/

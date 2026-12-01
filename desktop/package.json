@@ -1,0 +1,15 @@
+{
+  "name": "lamwire-desktop",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Lamwire desktop app (Tauri). Notes stay on this computer and can sync, end-to-end encrypted, with your Lamwire server.",
+  "scripts": {
+    "prepare-app": "node ../tools/build-desktop.mjs",
+    "dev": "node ../tools/build-desktop.mjs && tauri dev",
+    "build": "node ../tools/build-desktop.mjs && tauri build",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

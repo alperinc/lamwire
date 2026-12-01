@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lamwire — Note-taking app</title>
-    <link rel="stylesheet" href="obs.css?v=11">
+    <link rel="stylesheet" href="obs.css?v=17">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/hint/show-hint.min.css">
     <link rel="apple-touch-icon" sizes="180x180" href="asset/apple-touch-icon.png">
@@ -211,6 +211,9 @@
                                    placeholder="Filter nodes..." data-i18n-placeholder="graph.filter" spellcheck="false">
                         </div>
                         <div class="graph-zoom-controls">
+                            <button class="graph-ctrl-btn graph-3d-btn" id="graph-toggle-3d" title="3D view" data-i18n-title="graph.view3d" aria-pressed="false">
+                                <span>3D</span>
+                            </button>
                             <button class="graph-ctrl-btn" id="graph-toggle-tags" title="Show tags" aria-pressed="false">
                                 <i class="fa-solid fa-tag"></i>
                             </button>
@@ -233,6 +236,7 @@
                         <div class="graph-canvas" id="graph-canvas"></div>
                         <div class="graph-info-panel" id="graph-info-panel"></div>
                         <div class="graph-legend"></div>
+                        <div class="graph-3d-loading"><i class="fa-solid fa-circle-notch fa-spin"></i> <span data-i18n="graph.loading3d">Loading 3D…</span></div>
                     </div>
                 </div>
             </div>
@@ -298,9 +302,11 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/markdown/markdown.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/continuelist.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/hint/show-hint.min.js"></script>
-    <script src="i18n.js?v=2"></script>
-    <script src="obs.js?v=11"></script>
-    <script src="graph.js?v=21"></script>
+    <script src="i18n.js?v=6"></script>
+    <script src="obs.js?v=14"></script>
+    <script src="graph.js?v=31"></script>
+    <script src="graph3d.js?v=4"></script>
+    <script src="sync.js?v=5"></script>
 
 </body>
 </html>

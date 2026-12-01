@@ -1469,6 +1469,7 @@ const App = {
             Graph.simulation.stop();
             Graph.hideTooltip();
         }
+        if (mode !== 'graph' && Graph3D.active) Graph3D.deactivate(false);   // 3D çizimi tamamen durur
 
         if (mode === 'graph') {
             graphPane.classList.add('visible');
@@ -1506,6 +1507,7 @@ const App = {
             Graph.render();
             Graph.bindEvents();
             Graph.updateStatsBar();
+            if (Graph3D.enabled) Graph3D.activate();
         }, 80);
     },
 
@@ -2423,6 +2425,7 @@ const App = {
             { match: 'daily note today günlük not bugün', icon: 'fa-calendar-day', title: _t('cmd.daily'), desc: _t('cmd.daily.d'), key: 'Ctrl+D', action: () => { this.openDailyNote(); this.closeCommandPalette(); } },
             { match: 'properties frontmatter add özellik ekle', icon: 'fa-sliders', title: _t('cmd.props'), desc: _t('cmd.props.d'), action: () => { this.insertFrontmatter(); this.closeCommandPalette(); } },
             { match: 'appearance settings theme color accent font size width language görünüm ayarlar tema renk vurgu yazı tipi boyut genişlik dil', icon: 'fa-sliders', title: _t('cmd.appearance'), desc: _t('cmd.appearance.d'), key: 'Ctrl+,', action: () => { this.closeCommandPalette(); this.showAppearanceModal(); } },
+            { match: 'cloud sync account login sign in password server bulut senkron hesap giriş parola sunucu', icon: 'fa-cloud', title: _t('cmd.cloud'), desc: _t('cmd.cloud.d'), action: () => { this.closeCommandPalette(); Sync.openModal(); } },
             { match: 'source mode live preview markdown raw editor kaynak modu canlı önizleme ham editör', icon: 'fa-code', title: Appearance.state.editorMode === 'live' ? _t('cmd.toSource') : _t('cmd.toLive'), desc: _t('cmd.source.d'), action: () => { this.closeCommandPalette(); Appearance.set('editorMode', Appearance.state.editorMode === 'live' ? 'source' : 'live'); Toast.show(Appearance.state.editorMode === 'live' ? _t('cmd.liveToast') : _t('cmd.sourceToast'), 'info'); } },
             { match: 'split view side by side bölünmüş görünüm yan yana önizleme', icon: 'fa-table-columns', title: _t('cmd.split'), desc: _t('cmd.split.d'), action: () => { this.setViewMode('split'); this.closeCommandPalette(); } },
             { match: 'focus mode zen distraction free writing odak modu dikkat sade yazma', icon: 'fa-expand', title: _t('cmd.focus'), desc: _t('cmd.focus.d'), key: 'Ctrl+Shift+F', action: () => { this.closeCommandPalette(); this.toggleFocusMode(); } },
@@ -2586,10 +2589,25 @@ const App = {
                      onclick="App.setAppearance('accent','${k}')">
                 <span class="dot" style="background:${light ? a.light : a.dark}"></span>${_t('accent.' + k)}
              </button>`).join('');
+        // Grafik renkleri: yalnız şu anki temanın paletleri (koyu ve açık ayrı saklanır)
+        if (!Graph._prefsLoaded) { Graph.loadPrefs(); Graph._prefsLoaded = true; }
+        const gTheme = light ? 'light' : 'dark';
+        const css = n => getComputedStyle(document.body).getPropertyValue(n).trim();
+        const gOpts = { default: { note: css('--graph-note'), folder: css('--graph-folder'), tag: css('--graph-tag') }, ...GRAPH_PALETTES[gTheme] };
+        const gCur = Graph.palettes[gTheme];
+        const gpals = Object.entries(gOpts).map(([k, c]) =>
+            `<button type="button" class="ap-gpal ${gCur === k ? 'active' : ''}" aria-pressed="${gCur === k}"
+                     onclick="App.setGraphPalette('${gTheme}','${k}')">
+                <span class="ap-gpal-prev"><i style="background:${c.folder}"></i><i style="background:${c.note}"></i><i style="background:${c.tag}"></i></span>${_t('gpal.' + k)}
+             </button>`).join('');
 
         el.innerHTML = `
       <div class="ap-section"><div class="ap-label">${_t('ap.theme')}</div>${seg('theme', themes)}</div>
       <div class="ap-section"><div class="ap-label">${_t('ap.accent')}</div><div class="ap-swatches">${swatches}</div></div>
+      <div class="ap-section">
+        <div class="ap-label">${_t('ap.graphColors')}</div><div class="ap-gpals">${gpals}</div>
+        <div class="ap-hint">${_t(light ? 'ap.graphColorsHintLight' : 'ap.graphColorsHintDark')}</div>
+      </div>
       <div class="ap-section">
         <div class="ap-label">${_t('ap.editor')}</div>${seg('editorMode', {
             live:   { html: '<i class="fa-solid fa-wand-magic-sparkles"></i> ' + _t('ap.live') },
@@ -2625,8 +2643,15 @@ const App = {
         this.renderAppearanceBody();
     },
 
+    setGraphPalette(theme, id) {
+        Graph.setPalette(theme, id);
+        this.renderAppearanceBody();
+    },
+
     resetAppearance() {
         Appearance.reset();
+        Graph.setPalette('dark', 'default');
+        Graph.setPalette('light', 'default');
         this.renderAppearanceBody();
         Toast.show(_t('ap.resetToast'), 'info');
     },
@@ -2976,4 +3001,7 @@ const App = {
 };
 
 // ── Init ──
-document.addEventListener('DOMContentLoaded', () => App.init());
+document.addEventListener('DOMContentLoaded', async () => {
+    await App.init();
+    if (typeof Sync !== 'undefined') Sync.init();   // bulut senkronu (sync.js)
+});

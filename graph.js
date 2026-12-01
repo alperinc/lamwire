@@ -11,6 +11,25 @@
    · Aynı klasörün notları birbirine yakın durur (renkli adacıklar).
    ═══════════════════════════════════════════════════════ */
 
+// Grafik renk paletleri: zemin her zaman temanın kendi rengi kalır, palet yalnız düğümleri boyar.
+// Koyu ve açık temanın paletleri ayrıdır; her temada ayrıca 'default' (temanın kendi renkleri) seçilebilir.
+const GRAPH_PALETTES = {
+    dark: {
+        winter: { note: '#FFF6F6', folder: '#DB1A1A', tag: '#5E9E9B' },
+        cobalt: { note: '#FFF6F6', folder: '#5A7ACD', tag: '#DB1A1A' },
+        ember:  { note: '#FFF6F6', folder: '#FF8400', tag: '#DB1A1A' },
+        neon:   { note: '#00CAFF', folder: '#00FFDE', tag: '#3D86FF' },
+    },
+    light: {
+        sunset: { note: '#143F6B', folder: '#F55353', tag: '#E89A20' },
+        blaze:  { note: '#003049', folder: '#F77F00', tag: '#D62828' },
+        violet: { note: '#190482', folder: '#7752FE', tag: '#8E8FFA' },
+    },
+};
+const _hex = h => { h = h.replace('#', ''); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
+const _mix = (a, b, t) => { const x = _hex(a), y = _hex(b); return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
+const _rgba = (h, a) => `rgba(${_hex(h).join(',')},${a})`;
+
 const Graph = {
     svg: null,
     simulation: null,
@@ -37,7 +56,8 @@ const Graph = {
     get colors() {
         const b = document.body;
         const light = b.classList.contains('light');
-        const key = (light ? 'l' : 'd') + (b.dataset.accent || '');
+        const pid = this.palettes[light ? 'light' : 'dark'];
+        const key = (light ? 'l' : 'd') + (b.dataset.accent || '') + pid;
         if (this._colorKey !== key) {
             const css = n => getComputedStyle(b).getPropertyValue(n).trim();
             this._colorCache = {
@@ -63,6 +83,18 @@ const Graph = {
                 linkTag: light ? 'rgba(120,120,120,0.22)' : 'rgba(217,178,106,0.18)',
                 linkDim: light ? 'rgba(100,100,100,0.08)' : 'rgba(240,235,224,0.04)',
             };
+            const v = GRAPH_PALETTES[light ? 'light' : 'dark'][pid];
+            if (v) {
+                const c = this._colorCache, w = light ? '#000000' : '#ffffff';
+                Object.assign(c, {
+                    note: v.note, noteHover: _mix(v.note, w, 0.25), noteBorder: _mix(v.note, w, 0.15),
+                    folder: v.folder, folderHover: _mix(v.folder, w, 0.2), folderBorder: _mix(v.folder, w, 0.3),
+                    tag: v.tag, tagHover: _mix(v.tag, w, 0.2), tagBorder: _mix(v.tag, w, 0.15),
+                    accent: v.folder, accentHover: _mix(v.folder, w, 0.2),
+                    linkTag: _rgba(v.tag, light ? 0.3 : 0.25),
+                });
+            }
+            this._paintWrapper(v || null);
             this._colorKey = key;
         }
         return this._colorCache;
@@ -72,12 +104,42 @@ const Graph = {
         return this.colors[d.group] || this.colors.note;
     },
 
-    // ── Ayarlar (etiketler aç/kapa) ──
+    // ── Ayarlar (etiketler aç/kapa, tema başına renk paleti) ──
+    palettes: { dark: 'default', light: 'default' },
     loadPrefs() {
-        try { this.showTags = !!JSON.parse(localStorage.getItem('lamwire_graph') || '{}').tags; } catch (e) { this.showTags = false; }
+        let p = {};
+        try { p = JSON.parse(localStorage.getItem('lamwire_graph') || '{}'); } catch (e) { }
+        this.showTags = !!p.tags;
+        const pal = (p.palette && typeof p.palette === 'object') ? p.palette : {};
+        this.palettes = {
+            dark: GRAPH_PALETTES.dark[pal.dark] ? pal.dark : 'default',
+            light: GRAPH_PALETTES.light[pal.light] ? pal.light : 'default',
+        };
+        this.applyPalette();
     },
     savePrefs() {
-        try { localStorage.setItem('lamwire_graph', JSON.stringify({ tags: this.showTags })); } catch (e) { }
+        try {
+            const p = JSON.parse(localStorage.getItem('lamwire_graph') || '{}');   // 3D ayarı vb. korunur
+            p.tags = this.showTags; p.palette = this.palettes;
+            localStorage.setItem('lamwire_graph', JSON.stringify(p));
+        } catch (e) { }
+    },
+    // Lejant, 3D adları ve paneldeki vurgu renkleri paletle uyumlu olsun (zemin değişmez)
+    _paintWrapper(v) {
+        const w = document.querySelector('.graph-canvas-wrapper');
+        if (!w) return;
+        const VARS = { '--graph-note': 'note', '--graph-folder': 'folder', '--graph-tag': 'tag', '--accent-primary': 'folder' };
+        Object.entries(VARS).forEach(([k, f]) => v ? w.style.setProperty(k, v[f]) : w.style.removeProperty(k));
+        v ? w.style.setProperty('--accent-rgb', _hex(v.folder).join(',')) : w.style.removeProperty('--accent-rgb');
+    },
+    applyPalette() { this._colorKey = null; void this.colors; },
+    // theme: 'dark' | 'light'; id: o temanın paletlerinden biri ya da 'default'
+    setPalette(theme, id) {
+        if (!this._prefsLoaded) { this.loadPrefs(); this._prefsLoaded = true; }
+        this.palettes[theme] = GRAPH_PALETTES[theme]?.[id] ? id : 'default';
+        this.savePrefs();
+        this.applyPalette();
+        if (typeof App !== 'undefined' && AppState?.viewMode === 'graph' && App.initializeGraph) App.initializeGraph();
     },
     toggleTags() {
         this.showTags = !this.showTags;
@@ -453,8 +515,9 @@ const Graph = {
         if (!el) return;
         const c = this.colors;
         const item = (color, text) => `<span class="graph-legend-item"><span class="graph-legend-dot" style="background:${color}"></span>${text}</span>`;
+        const hint = (typeof Graph3D !== 'undefined' && Graph3D.enabled) ? _t('graph.hint3d') : _t('graph.hint');
         el.innerHTML = item(c.folder, _t('graph.folder')) + item(c.note, _t('graph.note')) + (this.showTags ? item(c.tag, _t('graph.tag')) : '') +
-            `<span class="graph-legend-sep">│</span><span class="graph-legend-item graph-legend-hint">${_t('graph.hint')}</span>`;
+            `<span class="graph-legend-sep">│</span><span class="graph-legend-item graph-legend-hint">${hint}</span>`;
     },
 
     // ── Odak ──
@@ -638,6 +701,7 @@ const Graph = {
     },
 
     focusNode(nodeId) {
+        if (Graph3D.active) { Graph3D.focusNode(nodeId); return; }
         const n = this.nodes.find(x => x.id === nodeId);
         if (!n) return;
         const t = d3.zoomIdentity.translate(this.width / 2, this.height / 2).scale(1.4).translate(-n.x, -n.y);
@@ -651,6 +715,7 @@ const Graph = {
     // ── Arama ──
     filterNodes(query) {
         this.searchQuery = trLower(query || '').trim();
+        if (Graph3D.active) { Graph3D.filter(query); return; }
         if (!this.nodeElements) return;
         if (!this.searchQuery) {
             this.selectedNode ? this.highlightConnections(this.selectedNode) : this.resetHighlights();
@@ -686,9 +751,10 @@ const Graph = {
     },
 
     // ── Yakınlaştırma ──
-    zoomIn() { if (this.svg) { this._userZoomed = true; this.svg.transition().duration(280).call(this.zoom.scaleBy, 1.4); } },
-    zoomOut() { if (this.svg) { this._userZoomed = true; this.svg.transition().duration(280).call(this.zoom.scaleBy, 0.7); } },
+    zoomIn() { if (Graph3D.active) return Graph3D.zoomBy(0.7); if (this.svg) { this._userZoomed = true; this.svg.transition().duration(280).call(this.zoom.scaleBy, 1.4); } },
+    zoomOut() { if (Graph3D.active) return Graph3D.zoomBy(1.4); if (this.svg) { this._userZoomed = true; this.svg.transition().duration(280).call(this.zoom.scaleBy, 0.7); } },
     zoomReset() {
+        if (Graph3D.active) { Graph3D.reset(); return; }
         if (!this.svg) return;
         this._userZoomed = false;
         this.deselectAll();
@@ -750,10 +816,12 @@ const Graph = {
         this.createSimulation();
         this.render();
         this.updateStatsBar();
+        if (Graph3D.active) { this.simulation?.stop(); Graph3D.setData(); }
         if (announce && typeof Toast !== 'undefined') Toast.show(_t('graph.updated'), 'info');
     },
 
     resize() {
+        if (Graph3D.active) { Graph3D._resize(); return; }
         if (!this.svg || !this.container) return;
         this.updateDimensions();
         this.svg.attr('viewBox', `0 0 ${this.width} ${this.height}`);
@@ -775,6 +843,9 @@ const Graph = {
 
         document.getElementById('graph-search-input')?.addEventListener('input', (e) => this.filterNodes(e.target.value));
         document.getElementById('graph-toggle-tags')?.addEventListener('click', () => this.toggleTags());
+        document.getElementById('graph-toggle-3d')?.addEventListener('click', () => Graph3D.toggle());
+        Graph3D.loadPref();
+        Graph3D.syncButton();
 
         window.addEventListener('resize', () => {
             if (typeof AppState !== 'undefined' && AppState.viewMode === 'graph') this.resize();

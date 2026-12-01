@@ -3,7 +3,7 @@
    #08090A base theme · Inline graph · Modern modals
    ═══════════════════════════════════════════════════════ */
 
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500&family=Fraunces:wght@700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500&family=Fraunces:wght@700;800;900&family=Montserrat:wght@700;800&display=swap');
 
 /* ── CSS Variables ── */
 :root {
@@ -45,6 +45,7 @@
     --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
     --font-display: 'Fraunces', Georgia, serif;
+    --font-brand: 'Montserrat', 'DM Sans', sans-serif;   /* Lamwire logosundaki yazı tipine en yakın */
     /* Grafik düğüm renkleri (graph.js ve açıklama kutusu bunları kullanır) */
     --graph-folder: #e67e22;
     --graph-note: #f5f0e8;
@@ -1427,8 +1428,9 @@ a {
 }
 
 .modal-title {
-    font-family: var(--font-display);
+    font-family: var(--font-brand);
     font-weight: 800;
+    letter-spacing: -0.01em;
     font-size: var(--font-size-md);
     color: var(--text-primary);
     display: flex;
@@ -3013,6 +3015,24 @@ body.light[data-accent="rose"]   { --accent-primary:#b8325a; --accent-hover:#962
 .ap-swatch:hover .dot { transform: scale(1.08); }
 .ap-swatch.active { color: var(--text-primary); font-weight: 600; }
 .ap-swatch.active .dot { box-shadow: 0 0 0 2px var(--bg-elevated), 0 0 0 4px var(--text-primary); }
+.ap-gpals { display: flex; gap: 10px; flex-wrap: wrap; }
+.ap-gpal {
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    background: none; border: none; cursor: pointer; color: var(--text-tertiary); font: inherit; font-size: 11px;
+}
+.ap-gpal-prev {
+    position: relative; width: 58px; height: 38px; border-radius: 10px;
+    background: var(--bg-primary); border: 1px solid var(--border-primary);
+    box-shadow: 0 0 0 2px var(--bg-elevated), 0 0 0 3px transparent;
+    transition: box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+.ap-gpal-prev i { position: absolute; border-radius: 50%; }
+.ap-gpal-prev i:nth-child(1) { width: 16px; height: 16px; left: 8px; top: 11px; }
+.ap-gpal-prev i:nth-child(2) { width: 11px; height: 11px; left: 30px; top: 7px; }
+.ap-gpal-prev i:nth-child(3) { width: 7px; height: 7px; left: 38px; top: 23px; }
+.ap-gpal:hover .ap-gpal-prev { transform: scale(1.06); }
+.ap-gpal.active { color: var(--text-primary); font-weight: 600; }
+.ap-gpal.active .ap-gpal-prev { box-shadow: 0 0 0 2px var(--bg-elevated), 0 0 0 4px var(--text-primary); }
 .ap-range { width: 100%; accent-color: var(--accent-primary); cursor: pointer; }
 .ap-range-ends { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); margin-top: 2px; }
 .ap-hint { font-size: 12px; color: var(--text-muted); margin-top: var(--space-sm); }
@@ -3113,3 +3133,62 @@ body.focus-mode .focus-exit:focus-visible { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
     #graph-canvas .lg-node, #graph-canvas .lg-links line, #graph-canvas .lg-label { transition: none !important; }
 }
+
+/* ═══ 3D grafik ═══ */
+.graph-3d-btn span { font-size: 11px; font-weight: 800; letter-spacing: .02em; font-family: var(--font-mono); }
+.graph-3d, .graph-3d-labels { position: absolute; inset: 0; display: none; }
+.graph-3d-labels { pointer-events: none; overflow: hidden; z-index: 2; }
+.graph-canvas-wrapper.is-3d .graph-3d,
+.graph-canvas-wrapper.is-3d .graph-3d-labels { display: block; }
+.graph-canvas-wrapper.is-3d #graph-canvas { visibility: hidden; }
+.graph-canvas-wrapper.is-3d .graph-info-panel,
+.graph-canvas-wrapper.is-3d .graph-legend { z-index: 3; }
+.graph-3d canvas { display: block; outline: none; }
+.g3-label {
+    position: absolute; left: 0; top: 0; white-space: nowrap; will-change: transform;
+    font-family: var(--font-sans); font-weight: 600; color: var(--text-primary);
+    text-shadow: 0 0 4px var(--bg-primary), 0 0 8px var(--bg-primary), 0 1px 2px var(--bg-primary);
+    transition: opacity .2s ease;
+}
+.g3-label.g3-folder { font-weight: 800; }
+.g3-label.g3-tag { font-style: italic; font-weight: 500; color: var(--text-secondary); }
+.g3-label.g3-focus { color: var(--accent-primary); }
+.graph-3d-loading {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 4;
+    display: none; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 10px;
+    background: var(--bg-secondary); border: 1px solid var(--border-subtle); color: var(--text-secondary); font-size: 13px;
+}
+.graph-canvas-wrapper.is-loading-3d .graph-3d-loading { display: flex; }
+
+/* ── Cloud sync ── */
+.status-cloud { background: none; border: none; font: inherit; color: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 0 4px; border-radius: 4px; }
+.status-cloud:hover { color: var(--text-primary); background: var(--bg-hover); }
+.status-cloud[data-state="synced"] i { color: var(--accent-primary); }
+.status-cloud[data-state="error"], .status-cloud[data-state="signedout"] { color: var(--accent-red, #e74c3c); }
+.cloud-form { display: flex; flex-direction: column; gap: 12px; }
+.cloud-field { display: flex; flex-direction: column; gap: 5px; font-size: 12px; color: var(--text-secondary); }
+.cloud-field input {
+    font: inherit; font-size: 14px; color: var(--text-primary); background: var(--bg-tertiary);
+    border: 1px solid var(--border-primary); border-radius: var(--radius-md, 8px); padding: 9px 11px;
+}
+.cloud-field input:focus { outline: none; border-color: var(--accent-primary); }
+.cloud-check { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-secondary); cursor: pointer; }
+.cloud-note { font-size: 12px; color: var(--text-muted); margin: 0; line-height: 1.5; }
+.cloud-note i { color: var(--accent-primary); margin-right: 4px; }
+.cloud-muted { font-size: 12px; color: var(--text-muted); margin: 0; }
+.cloud-links { font-size: 13px; margin: 0; }
+.cloud-links a { color: var(--accent-primary); text-decoration: none; }
+.cloud-links a:hover { text-decoration: underline; }
+.cloud-error { min-height: 1em; margin: 0; font-size: 13px; color: var(--accent-red, #e74c3c); }
+.cloud-warn { margin: 0; font-size: 13px; color: var(--accent-primary); }
+.cloud-account { display: flex; flex-direction: column; gap: 4px; padding: 12px; border-radius: var(--radius-md, 8px); background: var(--bg-tertiary); }
+.cloud-recovery {
+    font-family: var(--font-mono); font-size: 17px; letter-spacing: 1px; text-align: center; padding: 14px;
+    border-radius: var(--radius-md, 8px); background: var(--bg-tertiary); border: 1px dashed var(--accent-primary); user-select: all; word-break: break-all;
+}
+#cloud-done:disabled, #cloud-go:disabled { opacity: .5; cursor: not-allowed; }
+.cloud-2fa { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: var(--radius-md, 8px); border: 1px solid var(--border-primary); font-size: 13px; }
+.cloud-2fa i { color: var(--accent-primary); margin-right: 4px; }
+.cloud-qr { align-self: center; width: 200px; height: 200px; padding: 6px; background: #fff; border-radius: 10px; }
+.cloud-qr svg { width: 100%; height: 100%; display: block; }
+.cloud-secret { font-family: var(--font-mono); font-size: 14px; letter-spacing: 1px; text-align: center; padding: 8px; border-radius: 8px; background: var(--bg-tertiary); user-select: all; word-break: break-all; }
