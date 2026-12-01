@@ -1,5 +1,7 @@
 # Local editor / tool settings
 .claude/
+.vscode/
+.idea/
 
 # Design drafts and personal working notes (not part of the app)
 design/
@@ -11,19 +13,20 @@ pattern-preview.html
 # OS / misc
 .DS_Store
 Thumbs.db
+desktop.ini
 node_modules/
+*.log
 
-# Built site and local server secrets
-dist/
+# Server secrets (keep them on the server only)
 connectionStrings.config
 secrets.config
 App_Data/
-dist-upload.zip
 
-# Desktop build outputs
+# Build outputs
+dist/
+dist-upload.zip
+dist-desktop/
 desktop/app/
 desktop/.vendor-cache/
-desktop/node_modules/
 desktop/src-tauri/target/
 desktop/src-tauri/gen/
-dist-desktop/
