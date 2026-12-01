@@ -24,7 +24,7 @@
   },
   "bundle": {
     "active": true,
-    "targets": ["nsis"],
+    "targets": "all",
     "publisher": "Lamwire",
     "copyright": "MIT License, Lamwire contributors",
     "category": "Productivity",
