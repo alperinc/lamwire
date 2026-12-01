@@ -23,7 +23,7 @@
 - **Free & open source.** No subscription, no telemetry.
 - **Your notes stay with you.** Everything works offline and is stored on your device. Export to a JSON backup any time.
 - **Sync without trusting the server.** Optional cloud sync on your own server, end-to-end encrypted: the server only ever stores ciphertext.
-- **Web and desktop.** The same app runs in any browser and as a small Windows app (a ~4 MB installer).
+- **Web and desktop.** The same app runs in any browser and as a small desktop app for Windows, macOS and Linux.
 - **Built for linked thinking.** `[[Wiki links]]`, backlinks and an interactive graph turn a pile of notes into a map.
 
 ## Features
@@ -37,7 +37,7 @@
 | 🎨 **Graph colours** | Pick node colours separately for the dark and the light theme (*Appearance → Graph colors*). |
 | ☁️ **Encrypted cloud sync** | Sign in to your Lamwire server and your notes follow you between the web app and the desktop app. Edits on two devices are merged; if both changed the same note, both versions are kept. |
 | 🔐 **Two-step sign-in** | Protect the account with Google Authenticator (or any TOTP app). A recovery key gets you back in if you lose your password or phone. |
-| 🖥️ **Desktop app** | A native Windows app (Tauri) that works fully offline and syncs with your server. |
+| 🖥️ **Desktop app** | A native app for Windows, macOS and Linux (Tauri) that works fully offline and syncs with your server. |
 | 🗂️ **Folders, tags & pins** | Organize with folders, add tags with the tag picker or inline `#tags` (nested `#tags/like-this` too), pin important notes. |
 | 📅 **Daily notes** | `Ctrl+D` opens today's note from a template. |
 | 🧭 **Local graph** | A small graph of the current note's connections, next to the editor. |
@@ -112,7 +112,23 @@ The desktop app talks to the server from its own origin; `server/web.config` alr
 
 The `desktop/` folder wraps the app in a native window with [Tauri](https://tauri.app/). Every library and font is bundled, so it works offline. Notes live on the computer and sync with your server when you sign in.
 
-To build the Windows installer you need Node.js, Rust (`rustup`, MSVC toolchain), Visual Studio C++ tools and the Windows SDK, only on the machine that builds:
+### Download
+
+Get the installer for your system from [Releases](https://github.com/alperinc/lamwire/releases):
+
+| System | File |
+|---|---|
+| Windows 10 / 11 | `Lamwire_<version>_x64-setup.exe` |
+| macOS (Apple Silicon and Intel) | `Lamwire_<version>_universal.dmg` |
+| Linux | `.AppImage` (any distribution) or `.deb` (Debian, Ubuntu) |
+
+The installers are not code-signed yet. On Windows choose *More info → Run anyway*; on macOS right-click the app and choose *Open* the first time; on Linux make the AppImage executable (`chmod +x`).
+
+### Building
+
+GitHub Actions (`.github/workflows/desktop.yml`) builds all three platforms on every pull request that touches the app, and pushing a tag such as `v1.0.1` attaches the installers to a draft release.
+
+To build the Windows installer locally you need Node.js, Rust (`rustup`, MSVC toolchain), Visual Studio C++ tools and the Windows SDK, only on the machine that builds:
 
 ```powershell
 cd desktop
@@ -172,7 +188,7 @@ Libraries: [CodeMirror 5](https://codemirror.net/5/), [D3](https://d3js.org/), [
 - [ ] Offline support for the web app (PWA)
 - [ ] Note templates
 - [ ] Export to Markdown / HTML / PDF
-- [ ] macOS and Linux builds of the desktop app
+- [x] macOS and Linux builds of the desktop app
 - [ ] More languages
 
 ## Contributing
@@ -194,7 +210,7 @@ Issues and pull requests are welcome! To add a language, copy the `en` block in 
 - Notlar, klasörler ve etiketlerden oluşan 2D ve 3D etkileşimli grafik, tema başına grafik renkleri
 - İsteğe bağlı, **uçtan uca şifreli** bulut senkronu: notlar cihazında şifrelenir, sunucu yalnızca şifreli veri görür
 - Google Authenticator ile iki adımlı giriş ve kurtarma anahtarı
-- İnternetsiz çalışan Windows masaüstü uygulaması (yaklaşık 4 MB kurulum dosyası)
+- İnternetsiz çalışan masaüstü uygulaması: Windows, macOS ve Linux ([Releases](https://github.com/alperinc/lamwire/releases))
 - Günlük notlar, komut paleti (`Ctrl+K`), odak modu, koyu ve açık tema
 
 **Kurulum:** klasörü herhangi bir statik sunucuyla açın (`python -m http.server 5600`) ve `http://localhost:5600` adresine gidin. Senkron sunucusu ve masaüstü uygulaması için yukarıdaki *Cloud sync* ve *Desktop app* bölümlerine bakın.

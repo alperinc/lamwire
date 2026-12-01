@@ -27,6 +27,6 @@ Write-Host "SDK:  $sdkVer"
 
 if (-not (Test-Path node_modules)) { npm install --no-fund --no-audit }
 node ..\tools\build-desktop.mjs
-npx tauri build
+npx tauri build --bundles nsis
 if ($LASTEXITCODE -ne 0) { throw "tauri build failed ($LASTEXITCODE)" }
 Get-ChildItem src-tauri\target\release\bundle\nsis\*.exe | Select-Object Name, @{n = 'MB'; e = { [math]::Round($_.Length / 1MB, 1) } }
